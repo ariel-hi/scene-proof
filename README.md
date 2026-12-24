@@ -2,11 +2,17 @@
 
 A wave between two paragraphs picks up the ink color on screen. On paper it becomes a straight line. I’m Ariel from CopySprig. I built this small offline editor so you can try a scene break against your own writing in three views at once.
 
-[Get the single HTML file](https://github.com/ariel-hi/scene-proof/releases/download/v1.0.0/scene-proof.html) · [Try the divider generator on CopySprig](https://copysprig.com/css-dividers/)
+[Get the single HTML file](https://github.com/ariel-hi/scene-proof/releases/download/v1.0.0/scene-proof.html) · [Preview the 3 px wave on CopySprig](https://copysprig.com/css-dividers/#divider=tide.3.auto.light)
 
 ![Illustration of Scene Proof with Tide selected. The same two paragraphs have a dark wave on cream paper, a light wave on purple and a plain black line in the print simulation.](scene-proof.png)
 
-## Try it
+## Compare the designs before downloading
+
+Open [Tide on dark paper](https://copysprig.com/css-dividers/#divider=tide.3.auto.dark) and [Deco on dark paper](https://copysprig.com/css-dividers/#divider=deco.3.auto.dark). Both use the same 3 px line and follow the surrounding text color. Switch off **Dark preview** to see how the same ornament looks on white.
+
+To ask an editor which break fits a scene, use **Copy design link** in the online preview. The link includes only the design, line weight, color and preview background. You can leave the manuscript in the offline editor.
+
+## Try it offline
 
 1. Save **scene-proof.html** and open it in a modern browser. Everything runs in that one file.
 2. Pick **Tide** and **3 px**. Look at the line between the paragraphs. Try **Deco** to switch the waves to diamonds.
