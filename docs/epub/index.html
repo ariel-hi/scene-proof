@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="origin">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Test a scene break in EPUB | Scene Proof by CopySprig</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.5 system-ui,sans-serif;background:#f2ebff;color:#27133f;--ink:#27133f;--violet:#6231c9;--lime:#d9ff65}
+body{max-width:1120px;margin:auto;padding:14px clamp(16px,4vw,38px) 24px}
+header,.options,.downloads,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+a,summary,label{cursor:pointer}
+a{color:inherit;text-underline-offset:4px;font-weight:700}
+header a,footer a,.downloads a,.options label,summary{min-height:44px;display:inline-flex;align-items:center}
+header a:first-child{gap:9px;font-size:1.1rem;letter-spacing:-.04em;text-decoration:none}
+header a:last-child{font-size:.92rem}
+a:focus-visible,summary:focus-visible,input:focus-visible+label{outline:3px solid #a61154;outline-offset:4px}
+h1,h2,p{margin:0}
+main{margin:22px 0;display:grid;grid-template-columns: minmax(0,4fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:start}
+.caption,.folio{font:bold .75rem/1.4 ui-monospace,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+.caption{color:var(--violet)}
+.intro h1{font:700 clamp(2.6rem,4.8vw,3.85rem)/1.01 Georgia,serif;letter-spacing:-.045em;margin:12px 0 18px}
+h1 em{color:var(--violet)}
+.book .title h2{font:700 1.6em/1.1 Georgia,serif;letter-spacing:-.03em}
+.options{gap:10px;margin:18px 0 10px}
+input{width:1.23rem;height:1.23rem;accent-color:#6231c9;margin:0}
+.options label{gap:9px;border:2px solid var(--ink);border-radius:14px;padding:7px 14px;font-weight:700;background:white}
+.options label:has(input:checked){background:var(--lime)}
+.options label:has(input:focus-visible){outline:3px solid #a61154;outline-offset:4px}
+.downloads{gap:14px;margin:10px 0}
+.downloads a{border-radius:13px;background:var(--ink);color:white;padding:8px 18px;border:2px solid var(--ink);box-shadow:3px 3px 0 #af94e9;text-decoration:none}
+.downloads a:last-child{color:var(--ink);background:white}
+.downloads a:hover{background:#ffd4e9;color:var(--ink)}
+.small,details{font-size:.94rem;color:#47345f}
+.intro h2{font-size:1rem;margin-top:23px}
+details{border-top:1px solid #bca2eb;margin-top:16px;padding:5px 0 10px}
+summary{font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+summary:before{content:'+';margin-right:8px}details[open] summary:before{content:'−'}
+details p+p{margin-top:12px}
+.book{font:1.08rem/1.48 Georgia,serif;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:22px;background:white;padding:20px clamp(20px,3vw,40px) 26px}
+.folio{display:flex;justify-content:space-between;color:#64458d;margin-bottom:14px}
+.book .title{text-align:center;margin:1em auto 1.35em}
+.book h2{font:700 1.12em Georgia,serif;margin-bottom:.55em}
+.book section+section{border-top:1px dashed #b9a6cd;margin-top:1.15em;padding-top:1em}
+.book section p+p{text-indent:1.4em}
+main:has(#plain:checked) .scene img{display:none}
+main:has(#night:checked) .book{background:#251b3c;color:#faf0da}
+main:has(#night:checked) .folio{color:#d9ff65}
+main:has(#night:checked) .scene img{filter:invert(1);mix-blend-mode:screen}
+footer{border-top:1px solid #bca2eb;font-size:.92rem;padding-top:10px}
+@media(max-width:790px){main{grid-template-columns:1fr;gap:18px;margin-top:12px}.intro h1{font-size:2.55rem;margin:7px 0 10px}.intro h2{margin-top:12px}.book{box-shadow:4px 4px 0 var(--ink)}.options{margin-top:12px}details{margin-top:8px;padding-bottom:0}header{gap:6px}}
+@media(max-width:395px){header a:first-child{font-size:1rem}header a:last-child{font-size:.82rem}.intro h1{font-size:2.2rem}.downloads a,.options label{padding-inline:11px;font-size:.94rem}.downloads{gap:9px}.book{font-size:1rem}}
+@media(forced-colors:active){.book,.options label{border:2px solid CanvasText}.scene img{display:none}}
+/* Import the exact style rules for the title and scene marks from the EPUB. */
+hr.title-rule { width: 40%; border: 0; border-top: 1px solid; margin: 1em auto; }
+.scene { margin: 1.35em auto; text-align: center; page-break-inside: avoid; page-break-after: avoid; }
+.scene img { display: block; width: 11em; max-width: 86%; height: auto; margin: 0 auto; background-color: #fff; }
+.scene hr { width: 2em; margin: 0.35em auto 0; height: 0; border: 0; border-top: 1px solid; }
+</style>
+<header>
+<a href="../"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="10" fill="#6231c9" stroke="#27133f" stroke-width="2"/><path d="M18 10a7 7 0 1 0 1 11" stroke="white" fill="none" stroke-width="4" stroke-linecap="round"/><path fill="#d9ff65" d="M23 6l1.7 5L29 13l-4.3 1.6L23 20l-1.7-5.4L17 13l4.3-2Z"/></svg>Scene Proof</a>
+<a href="https://copysprig.com/dividers/#scene-breaks">More ornaments</a>
+</header>
+<main>
+<div class="intro">
+<p class="caption">EPUB reading test</p>
+<h1>One image,<br><em>two scene breaks.</em></h1>
+<p>I used one moon twice in a short story. Hide the pictures and look for the little line at each jump in time. The long line under the title stays put.</p>
+<div class="options"><label><input id="plain" type="checkbox">Hide images</label><label><input id="night" type="checkbox">Dark paper</label></div>
+<p class="small">These switches affect the web preview only. With dark paper I invert the moon here. Your reader may keep its white backing.</p>
+<h2>Try it in your reader</h2>
+<div class="downloads">
+<a download href="night-lift-3.epub">Save EPUB 3</a>
+<a download href="night-lift-2.epub">Save EPUB 2</a>
+</div>
+<p class="small">Both files contain the whole story and the artwork. Compare them with your own reading settings.</p>
+<details>
+<summary>Use your own picture</summary>
+<p>Open a copy of the EPUB in a book editor and replace <code>book/mark.png</code> with a wide PNG. Keep the name and path. Both breaks share that file.</p>
+<p>I left the short line below the image as a fallback. A reader can still override the spacing or hide rules.</p>
+<p><a href="https://github.com/ariel-hi/scene-proof/blob/main/epub/README.md">See the source and checks</a></p>
+</details>
+</div>
+<article class="book" aria-label="Story preview">
+<div class="folio"><span>Reading copy</span><span>Two chapters</span></div>
+<div class="title"><h2>The Night Lift</h2><hr class="title-rule" /><p>Ariel from CopySprig</p></div>
+<section><h2>The button</h2>
+<p>The lift in our building had six buttons. On the morning we buried Grandad, a seventh lit up.</p>
+<p>Mum pressed it. The doors opened on his kitchen, just in time for tea.</p>
+<div class="scene"><img src="mark.png" width="180" alt="" /><hr /></div>
+<p>We went up every Sunday. We never told him why we wore our coats indoors.</p>
+<p>He never asked why we grew older and he did not.</p></section>
+<section><h2>The door</h2>
+<p>The week they replaced the lift, Mum took a screwdriver to the panel. She kept the seventh button in a biscuit tin.</p>
+<div class="scene"><img src="mark.png" width="180" alt="" /><hr /></div>
+<p>Tonight my daughter found it. She pressed it against the kitchen door.</p>
+<p>Someone on the other side put the kettle on.</p></section>
+</article>
+</main>
+<footer><span>Ariel from CopySprig</span><a href="https://github.com/ariel-hi/scene-proof/tree/main/epub">Source and test files</a></footer>
+</html>

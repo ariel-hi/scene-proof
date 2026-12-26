@@ -40,6 +40,12 @@ With the Tide stylesheet loaded, the only extra markup is one thematic break.
 <p>By dawn, two sets of footprints crossed the frozen lake.</p>
 ```
 
+## Test a picture in your ebook reader
+
+[Read The Night Lift](https://ariel-hi.github.io/scene-proof/epub/) or save the story as EPUB 2 or 3. I used one moon in two chapters. Hide the pictures in the web preview and look for the two short lines where the story jumps in time. The long line under the title stays plain.
+
+[Try your own picture in the test book](epub/README.md)
+
 ## Scene breaks for AO3
 
 One work skin lets you switch between three ornaments within a chapter. Each one uses an ordinary horizontal rule. When a reader hides the skin, the rule remains.
