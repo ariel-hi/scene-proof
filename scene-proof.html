@@ -3,13 +3,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scene Proof | CopySprig</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
 :root{font:16px/1.45 system-ui,sans-serif;color:#251a39;background:#f2ebff;--ink:#251a39;--lime:#deff71}
 body{max-width:1170px;margin:auto;padding:26px 30px}
 header,.bar,footer,.tools,label,.brand,summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 header,footer{justify-content:space-between}
-a{color:inherit;text-underline-offset:3px}
+a{color:inherit;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+#online{font-weight:bold}
+#online-note{font-size:.875rem;color:#473a60}
+#online-note,#online{overflow-wrap:anywhere}
+@media print{#online-note{display:none}}
 .brand{font-size:1.125rem;font-weight:800;text-decoration:none;letter-spacing:-.04em;gap:8px}
 .micro,legend,.paper b,.small{font:bold .79rem/1.4 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
 h1{font:bold clamp(2.7rem,6vw,4.8rem)/1 Georgia,serif;letter-spacing:-.065em;margin:24px 0 8px}
@@ -51,31 +59,37 @@ footer{border-top:1px solid #bdaaed;padding:16px 0;font-size:.9rem}
 </style>
 <style id="design"></style>
 <header>
-<a class="brand" href="https://copysprig.com/css-dividers/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#deff71" stroke="currentColor" stroke-width="2"/><path d="M16 25V15Q15 7 7 8Q6 17 16 17M16 19Q17 9 25 10Q26 19 16 19" fill="#693ec4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>CopySprig</a>
-<span class="micro">CSS / Offline edition</span>
+<a class="brand" href="https://copysprig.com/css-dividers/" target="_blank" rel="noopener" aria-label="CopySprig (new tab)"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#deff71" stroke="currentColor" stroke-width="2"/><path d="M16 25V15Q15 7 7 8Q6 17 16 17M16 19Q17 9 25 10Q26 19 16 19" fill="#693ec4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>CopySprig</a>
+<span class="micro">CSS / 6 designs</span>
 </header>
 <h1>Scene <i>Proof</i></h1>
-<p>One scene break, three ways to read it. Choose a shape and compare the same passage.</p>
+<p>Compare a scene break on light and dark pages and see how it prints.</p>
+<noscript>Enable JavaScript to compare the six designs.</noscript>
 <form class="bar">
 <fieldset><legend>Motif</legend><div class="options" id="motifs"></div></fieldset>
 <fieldset><legend>Line weight</legend><div class="options" id="weights"></div></fieldset>
 </form>
+<details>
+<summary>Edit the passage</summary>
+<div class="edit">
+<textarea aria-label="Before the break" rows="3" maxlength="1800" autocomplete="off" spellcheck="false" dir="auto">At dusk, the last ferry left the island with one passenger.</textarea>
+<textarea aria-label="After the break" rows="3" maxlength="1800" autocomplete="off" spellcheck="false" dir="auto">By dawn, two sets of footprints crossed the frozen lake.</textarea>
+</div>
+<small>Your words stay in this tab. Only the sample HTML includes them. Keep a separate copy of your writing.</small>
+</details>
+
 <main class="grid"></main>
 <div class="tools">
 <code id="tag"></code>
 <button type="button" id="save">Save CSS</button>
 <button type="button" id="sample">Save sample HTML</button>
 </div>
-<details>
-<summary>Edit the passage</summary>
-<div class="edit">
-<textarea aria-label="Before the break" rows="3" maxlength="1800" autocomplete="off">At dusk, the last ferry left the island with one passenger.</textarea>
-<textarea aria-label="After the break" rows="3" maxlength="1800" autocomplete="off">By dawn, two sets of footprints crossed the frozen lake.</textarea>
-</div>
-<small>Edits stay here until you reload. The sample HTML includes your words. The CSS file contains only the divider.</small>
-</details>
 <details><summary>View the CSS</summary><textarea rows="12" id="output" readonly aria-label="CSS for this divider"></textarea></details>
-<footer><span>Print preview simulates the plain border used in print and forced colors.</span><a href="https://copysprig.com/css-dividers/">All six designs and the Obsidian snippet ↗</a></footer>
+<footer>
+<div><a id="online" href="https://copysprig.com/css-dividers/" target="_blank" rel="noopener" aria-describedby="online-note">Open in CopySprig ↗</a>
+<p id="online-note">Open the design in a new tab to change its color or copy a link. Only the design and line weight go with it.</p></div>
+<span>Print shows the plain border used on paper and in forced colors.</span>
+</footer>
 <script>
 'use strict';
 // SPDX-License-Identifier: 0BSD
@@ -143,6 +157,10 @@ ${selector}::before {
   ${selector}::before { display: none; }
 }`};
 }
+function editorLink(id,weight){
+  if(!designs.some(d=>d.id===id)||![1,2,3].includes(weight))throw new TypeError('Choose a motif and weight.');
+  return 'https://copysprig.com/css-dividers/#divider='+id+'.'+weight+'.auto.light';
+}
 const $=id=>document.getElementById(id);
 const form=document.querySelector('form');
 function choices(dest,name,entries,selected){
@@ -158,7 +176,7 @@ const fields=[...document.querySelectorAll('.edit textarea')];
 for(const [theme,title,n] of [['day','Day','01'],['night','Night','02'],['print','Print','03']]){
   const card=document.createElement('article');
   card.className='paper '+theme;
-  card.innerHTML='<b>'+title+'<span>'+n+'</span></b><p></p><div class="rule"><hr></div><p></p>';
+  card.innerHTML='<b>'+title+'<span>'+n+'</span></b><p dir="auto"></p><div class="rule"><hr></div><p dir="auto"></p>';
   document.querySelector('main').append(card);
 }
 function renderText(){
@@ -172,6 +190,9 @@ function render(){
   const print=css.split('@media print, (forced-colors: active) {')[1].trim().slice(0,-1).replaceAll('hr.sprig-','.print hr.sprig-');
   $('design').textContent=css+'\n'+print;
   document.querySelectorAll('.rule hr').forEach(e=>e.className='sprig-'+form.elements.motif.value);
+  const id=form.elements.motif.value,weight=Number(form.elements.weight.value);
+  $('online').href=editorLink(id,weight);
+  $('online').textContent='Open '+designs.find(d=>d.id===id).name+' at '+weight+' px in CopySprig ↗';
   $('tag').textContent=html;
   $('output').value=css;
 }
@@ -191,6 +212,7 @@ for(const field of fields)field.addEventListener('input',renderText);
 form.addEventListener('change',render);
 $('save').addEventListener('click',()=>download(false));
 $('sample').addEventListener('click',()=>download(true));
+window.addEventListener('pageshow',()=>{renderText();render();});
 renderText();render();
 </script>
 </html>

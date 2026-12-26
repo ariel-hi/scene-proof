@@ -2,15 +2,21 @@
 
 A wave between two paragraphs picks up the ink color on screen. On paper it becomes a straight line. I’m Ariel from CopySprig. I built this small offline editor so you can try a scene break against your own writing in three views at once.
 
-[Get the single HTML file](https://github.com/ariel-hi/scene-proof/releases/download/v1.0.0/scene-proof.html) · [Preview the 3 px wave on CopySprig](https://copysprig.com/css-dividers/#divider=tide.3.auto.light)
+[Open Scene Proof in your browser](https://ariel-hi.github.io/scene-proof/) · [Download the standalone editor](https://github.com/ariel-hi/scene-proof/releases/download/v1.1.0/scene-proof.html) · [Preview the 3 px wave on CopySprig](https://copysprig.com/css-dividers/#divider=tide.3.auto.light)
 
 ![Illustration of Scene Proof with Tide selected. The same two paragraphs have a dark wave on cream paper, a light wave on purple and a plain black line in the print simulation.](scene-proof.png)
+
+## Try your own passage
+
+Open **Edit the passage** above the three previews. Paste a paragraph on either side of the break, then choose **Tide** and **3 px**. The wave on screen becomes a plain line on paper.
+
+At the foot of the editor, choose **Open Tide at 3 px in CopySprig**. A new tab opens the same divider. You can change the color there or copy a design link for an editor. Your words stay in the original tab.
 
 ## Compare the designs before downloading
 
 Open [Tide on dark paper](https://copysprig.com/css-dividers/#divider=tide.3.auto.dark) and [Deco on dark paper](https://copysprig.com/css-dividers/#divider=deco.3.auto.dark). Both use the same 3 px line and follow the surrounding text color. Switch off **Dark preview** to see how the same ornament looks on white.
 
-To ask an editor which break fits a scene, use **Copy design link** in the online preview. The link includes only the design, line weight, color and preview background. You can leave the manuscript in the offline editor.
+To ask an editor which break fits a scene, use **Copy design link** in the online preview. The link includes only the design, line weight, color and preview background. Keep the manuscript in the original tab.
 
 ## Try it offline
 
@@ -54,7 +60,9 @@ I checked the CSS locally against [AO3’s CSS cleaner](https://github.com/otwco
 
 ## Privacy and reuse
 
-No server, account, analytics, network requests on load or local storage. Your writing is included in the sample HTML only. Check that file before sharing it. Reloading the editor discards edits.
+The browser version loads one HTML file from GitHub Pages. The editor runs locally without analytics, external scripts or saved drafts. It does not upload your words. The downloadable editor works without a connection. **Save sample HTML** includes the passage, so check that file before sharing it. **Save CSS** includes just the rule.
+
+To update the browser edition, copy `scene-proof.html` to `docs/index.html` without changes.
 
 Run `node --test test.mjs` with Node.js 20 or later to check all 18 combinations, escaping and offline dependencies. No packages required.
 
