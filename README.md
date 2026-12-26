@@ -32,6 +32,26 @@ With the Tide stylesheet loaded, the only extra markup is one thematic break.
 <p>By dawn, two sets of footprints crossed the frozen lake.</p>
 ```
 
+## Scene breaks for AO3
+
+One work skin lets you switch between three ornaments within a chapter. Each one uses an ordinary horizontal rule. When a reader hides the skin, the rule remains.
+
+[Preview Moons, Gems and Daisy](https://copysprig.com/css-dividers/#ao3) · [Open the work skin CSS](ao3-scenes.css)
+
+1. Go to **Skins** and open **My Work Skins**. Create a work skin and give it a title. Copy the entire CSS file into the CSS field and save it.
+2. When you edit your work, choose that skin under **Associations**.
+3. In the **HTML** editor, put one of these tags on its own line between paragraphs. Preview the chapter before posting.
+
+| Design | HTML |
+| --- | --- |
+| Moons | `<hr class="scene-moons" />` |
+| Gems | `<hr class="scene-gems" />` |
+| Daisy | `<hr class="scene-daisy" />` |
+
+The skin follows the surrounding text color. It uses borders and shadows, so you don’t need to host an image. If a change of narrator matters to the story, name the narrator in the text too.
+
+I checked the CSS locally against [AO3’s CSS cleaner](https://github.com/otwcode/otwarchive/blob/25c4171765734d6e776096e65b449c69c39fdcd3/lib/css_cleaner.rb). I haven’t posted a test work on AO3. Reader styles can change how it looks.
+
 ## Privacy and reuse
 
 No server, account, analytics, network requests on load or local storage. Your writing is included in the sample HTML only. Check that file before sharing it. Reloading the editor discards edits.

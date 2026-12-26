@@ -1,0 +1,27 @@
+#workskin hr.scene-moons,
+#workskin hr.scene-gems,
+#workskin hr.scene-daisy {
+  box-sizing: border-box;
+  width: 0.82em;
+  height: 0.82em;
+  margin: 1.6em auto;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border: 0.12em solid;
+}
+
+#workskin hr.scene-moons {
+  border-radius: 50%;
+  box-shadow: -1.6em 0 0 -0.09em, 1.6em 0 0 -0.09em, -2.8em 0 0 -0.23em, 2.8em 0 0 -0.23em;
+}
+
+#workskin hr.scene-gems {
+  transform: rotate(45deg);
+  box-shadow: -1.3em 1.3em 0 -0.09em, 1.3em -1.3em 0 -0.09em, -2.2em 2.2em 0 -0.23em, 2.2em -2.2em 0 -0.23em;
+}
+
+#workskin hr.scene-daisy {
+  border-radius: 50%;
+  box-shadow: 0 -0.61em 0 -0.15em, 0 0.61em 0 -0.15em, -0.61em 0 0 -0.15em, 0.61em 0 0 -0.15em, -0.43em -0.43em 0 -0.15em, 0.43em -0.43em 0 -0.15em, -0.43em 0.43em 0 -0.15em, 0.43em 0.43em 0 -0.15em;
+}

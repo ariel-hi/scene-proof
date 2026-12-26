@@ -39,3 +39,13 @@ test('no external dependencies, tracking or persistence',()=>{
   assert.throws(()=>snippet('not-a-motif'));
   assert.throws(()=>snippet('spark',4));
 });
+
+test('all three AO3 break tags match scoped work skin CSS with a border and no external files',()=>{
+  const skin=readFileSync(new URL('./ao3-scenes.css',import.meta.url),'utf8');
+  const doc=readFileSync(new URL('./README.md',import.meta.url),'utf8');
+  const classes=[...doc.matchAll(/<hr class="(scene-[a-z]+)" \/>/g)].map(m=>m[1]);
+  assert.deepEqual(classes,['scene-moons','scene-gems','scene-daisy']);
+  for(const name of classes)assert.ok(skin.includes('#workskin hr.'+name+' {'));
+  assert.ok(skin.includes('border: 0.12em solid;'));
+  assert.doesNotMatch(skin,/url\(|@import|content:|var\(|<|>/i);
+});
