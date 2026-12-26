@@ -1,6 +1,8 @@
 # Scene Proof
 
-A wave between two paragraphs picks up the ink color on screen. On paper it becomes a straight line. I’m Ariel from CopySprig. I built this small offline editor so you can try a scene break against your own writing in three views at once.
+A wave between two paragraphs can mark a jump in time. Will a reader still see the break on paper? I’m Ariel from CopySprig. I built Scene Proof so you can compare your own passage on a light page, on a dark page and in a print simulation.
+
+**Free in the browser and offline.** No account required. The editor and its exports are [open source under 0BSD](LICENSE). Save the divider as CSS or save a sample HTML page with your two paragraphs. For a whole book, check the final layout in your publishing software.
 
 [Open Scene Proof in your browser](https://ariel-hi.github.io/scene-proof/) · [Download the standalone editor](https://github.com/ariel-hi/scene-proof/releases/download/v1.1.0/scene-proof.html) · [Preview the 3 px wave on CopySprig](https://copysprig.com/css-dividers/#divider=tide.3.auto.light)
 
